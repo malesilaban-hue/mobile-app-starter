@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798496405332,
+      "tag": "0000_panda_one_owner_portfolio",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798496455710,
+      "tag": "0001_panda_one_rls_initplan_fix",
+      "breakpoints": true
+    }
+  ]
+}
