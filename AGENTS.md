@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start server routes with Lovable Cloud for the Expo client's protected operations; this project cannot host the requested Django service, so preserve Django integration as a later external-service boundary.
