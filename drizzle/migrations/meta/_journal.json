@@ -15,6 +15,13 @@
       "when": 1798496455710,
       "tag": "0001_panda_one_rls_initplan_fix",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798496624346,
+      "tag": "0002_panda_one_owner_account_deletion",
+      "breakpoints": true
     }
   ]
 }
