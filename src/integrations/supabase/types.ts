@@ -151,7 +151,23 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      portfolio_overview: {
+        Row: {
+          application_count: number | null
+          connection_connected: number | null
+          connection_degraded: number | null
+          connection_not_configured: number | null
+          connection_pending: number | null
+          health_critical: number | null
+          health_healthy: number | null
+          health_maintenance: number | null
+          health_unknown: number | null
+          health_warning: number | null
+          venture_count: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       delete_own_panda_one_account: {

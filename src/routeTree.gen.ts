@@ -10,11 +10,60 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EmailConfirmedRouteImport } from './routes/email-confirmed'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicActivityRouteImport } from './routes/api/public/activity'
+import { Route as ApiPublicApplicationsRouteImport } from './routes/api/public/applications'
+import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
+import { Route as ApiPublicOverviewRouteImport } from './routes/api/public/overview'
+import { Route as ApiPublicVenturesRouteImport } from './routes/api/public/ventures'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicApplicationsIdRouteImport } from './routes/api/public/applications.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmailConfirmedRoute = EmailConfirmedRouteImport.update({
+  id: '/email-confirmed',
+  path: '/email-confirmed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicActivityRoute = ApiPublicActivityRouteImport.update({
+  id: '/api/public/activity',
+  path: '/api/public/activity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicApplicationsRoute = ApiPublicApplicationsRouteImport.update({
+  id: '/api/public/applications',
+  path: '/api/public/applications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
+  id: '/api/public/links',
+  path: '/api/public/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOverviewRoute = ApiPublicOverviewRouteImport.update({
+  id: '/api/public/overview',
+  path: '/api/public/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVenturesRoute = ApiPublicVenturesRouteImport.update({
+  id: '/api/public/ventures',
+  path: '/api/public/ventures',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
@@ -22,30 +71,104 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicApplicationsIdRoute = ApiPublicApplicationsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicApplicationsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/email-confirmed': typeof EmailConfirmedRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/activity': typeof ApiPublicActivityRoute
+  '/api/public/applications': typeof ApiPublicApplicationsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/overview': typeof ApiPublicOverviewRoute
+  '/api/public/ventures': typeof ApiPublicVenturesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/applications/$id': typeof ApiPublicApplicationsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/email-confirmed': typeof EmailConfirmedRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/activity': typeof ApiPublicActivityRoute
+  '/api/public/applications': typeof ApiPublicApplicationsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/overview': typeof ApiPublicOverviewRoute
+  '/api/public/ventures': typeof ApiPublicVenturesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/applications/$id': typeof ApiPublicApplicationsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/email-confirmed': typeof EmailConfirmedRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/activity': typeof ApiPublicActivityRoute
+  '/api/public/applications': typeof ApiPublicApplicationsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/overview': typeof ApiPublicOverviewRoute
+  '/api/public/ventures': typeof ApiPublicVenturesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/applications/$id': typeof ApiPublicApplicationsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/public/version'
+  fullPaths:
+    | '/'
+    | '/email-confirmed'
+    | '/reset-password'
+    | '/api/public/account'
+    | '/api/public/activity'
+    | '/api/public/applications'
+    | '/api/public/links'
+    | '/api/public/overview'
+    | '/api/public/ventures'
+    | '/api/public/version'
+    | '/api/public/applications/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/public/version'
-  id: '__root__' | '/' | '/api/public/version'
+  to:
+    | '/'
+    | '/email-confirmed'
+    | '/reset-password'
+    | '/api/public/account'
+    | '/api/public/activity'
+    | '/api/public/applications'
+    | '/api/public/links'
+    | '/api/public/overview'
+    | '/api/public/ventures'
+    | '/api/public/version'
+    | '/api/public/applications/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/email-confirmed'
+    | '/reset-password'
+    | '/api/public/account'
+    | '/api/public/activity'
+    | '/api/public/applications'
+    | '/api/public/links'
+    | '/api/public/overview'
+    | '/api/public/ventures'
+    | '/api/public/version'
+    | '/api/public/applications/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EmailConfirmedRoute: typeof EmailConfirmedRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicActivityRoute: typeof ApiPublicActivityRoute
+  ApiPublicApplicationsRoute: typeof ApiPublicApplicationsRouteWithChildren
+  ApiPublicLinksRoute: typeof ApiPublicLinksRoute
+  ApiPublicOverviewRoute: typeof ApiPublicOverviewRoute
+  ApiPublicVenturesRoute: typeof ApiPublicVenturesRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -58,6 +181,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/email-confirmed': {
+      id: '/email-confirmed'
+      path: '/email-confirmed'
+      fullPath: '/email-confirmed'
+      preLoaderRoute: typeof EmailConfirmedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/activity': {
+      id: '/api/public/activity'
+      path: '/api/public/activity'
+      fullPath: '/api/public/activity'
+      preLoaderRoute: typeof ApiPublicActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/applications': {
+      id: '/api/public/applications'
+      path: '/api/public/applications'
+      fullPath: '/api/public/applications'
+      preLoaderRoute: typeof ApiPublicApplicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/links': {
+      id: '/api/public/links'
+      path: '/api/public/links'
+      fullPath: '/api/public/links'
+      preLoaderRoute: typeof ApiPublicLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/overview': {
+      id: '/api/public/overview'
+      path: '/api/public/overview'
+      fullPath: '/api/public/overview'
+      preLoaderRoute: typeof ApiPublicOverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/ventures': {
+      id: '/api/public/ventures'
+      path: '/api/public/ventures'
+      fullPath: '/api/public/ventures'
+      preLoaderRoute: typeof ApiPublicVenturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -65,11 +244,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/applications/$id': {
+      id: '/api/public/applications/$id'
+      path: '/$id'
+      fullPath: '/api/public/applications/$id'
+      preLoaderRoute: typeof ApiPublicApplicationsIdRouteImport
+      parentRoute: typeof ApiPublicApplicationsRoute
+    }
   }
 }
 
+interface ApiPublicApplicationsRouteChildren {
+  ApiPublicApplicationsIdRoute: typeof ApiPublicApplicationsIdRoute
+}
+
+const ApiPublicApplicationsRouteChildren: ApiPublicApplicationsRouteChildren = {
+  ApiPublicApplicationsIdRoute: ApiPublicApplicationsIdRoute,
+}
+
+const ApiPublicApplicationsRouteWithChildren =
+  ApiPublicApplicationsRoute._addFileChildren(
+    ApiPublicApplicationsRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EmailConfirmedRoute: EmailConfirmedRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicActivityRoute: ApiPublicActivityRoute,
+  ApiPublicApplicationsRoute: ApiPublicApplicationsRouteWithChildren,
+  ApiPublicLinksRoute: ApiPublicLinksRoute,
+  ApiPublicOverviewRoute: ApiPublicOverviewRoute,
+  ApiPublicVenturesRoute: ApiPublicVenturesRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
